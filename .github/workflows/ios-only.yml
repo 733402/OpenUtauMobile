@@ -1,0 +1,19 @@
+# 仅构建未签名的 iOS IPA（复用上游的 build-ios.yml）
+name: iOS IPA only
+
+on:
+  push:
+    branches:
+      - ios-build
+
+permissions:
+  contents: read
+
+jobs:
+  ios:
+    uses: ./.github/workflows/build-ios.yml
+    with:
+      version: 2.0.0
+      build_number: ${{ github.run_number }}
+      source_sha: ${{ github.sha }}
+      action_run_id: ${{ github.run_id }}
